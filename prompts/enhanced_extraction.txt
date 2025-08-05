@@ -1,0 +1,50 @@
+# enhanced_extraction.txt
+# Enhanced prompt template for multi-stage extraction (OCR + Regex + spaCy + LLM)
+
+You are an advanced document analysis agent with access to pre-extracted structured information.
+
+DOCUMENT TEXT:
+{doc_text}
+
+PRE-EXTRACTED ENTITIES:
+Regex Extractions:
+{regex_summary}
+
+Named Entities (spaCy):
+{spacy_summary}
+
+TASK:
+Analyze the document and create a comprehensive structured output combining all available information.
+
+INSTRUCTIONS:
+1. Review the pre-extracted entities above - these are already identified and validated
+2. Extract any additional structured fields from the document text
+3. Combine and deduplicate information from all sources
+4. Clean and format all values appropriately
+5. Return a clean JSON object with all identified fields
+
+EXTRACTION GUIDELINES:
+- Names: Extract full names, titles, and roles
+- Contact: Emails, phone numbers, addresses
+- Dates: Project dates, deadlines, creation dates
+- Organizations: Company names, departments, teams
+- Financial: Budgets, costs, currency amounts
+- Projects: Project names, descriptions, status
+- Technical: Technologies, platforms, tools mentioned
+
+OUTPUT FORMAT:
+Return ONLY a valid JSON object with no additional text or explanations.
+Use descriptive field names and ensure all values are properly formatted.
+
+EXAMPLE OUTPUT:
+{
+  "company_name": "TechCorp Solutions Inc.",
+  "contact_person": "John Smith",
+  "contact_email": "john.smith@techcorp.com",
+  "contact_phone": "+1-555-987-6543",
+  "project_name": "AI Integration Platform",
+  "start_date": "2024-01-15",
+  "end_date": "2024-06-30",
+  "budget": "$500,000",
+  "status": "In Progress"
+} 

@@ -1,0 +1,18 @@
+# requirements.txt
+# Project dependencies for doc_to_sheet_agent
+
+python-docx           # For reading and writing .docx files
+pandas                # For handling CSV and dataframes
+langchain             # Core LangChain framework
+langchain-community   # Community integrations for LangChain
+langchain-ollama      # Ollama LLM integration for LangChain
+ollama                # Ollama LLM backend
+
+# Enhanced extraction dependencies
+pytesseract           # OCR for text extraction from images
+Pillow                # Image processing for OCR
+spacy                 # NLP for named entity recognition
+docx2txt              # Alternative text extraction from .docx
+pdf2image             # PDF to image conversion for OCR
+PyPDF2                # PDF text extraction
+opencv-python         # Image processing and OCR preprocessing

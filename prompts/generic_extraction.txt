@@ -1,0 +1,14 @@
+# generic_extraction.txt
+# Prompt template for extracting structured fields from document text using an LLM.
+
+You are a document analysis agent.
+
+Analyze the document text and identify:
+1. What structured fields are present (e.g., names, dates, emails, organizations)?
+2. Then extract those fields and return a JSON object of {field: value} pairs.
+
+Avoid guessing. If a field is not explicitly mentioned, skip it.
+
+Document:
+
+{doc_text}
